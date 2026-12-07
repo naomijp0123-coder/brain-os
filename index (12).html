@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>脳の使い方・16タイプ コミュニケーション診断</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Zen Maru Gothic & Noto Sans JP & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        maru: ['"Zen Maru Gothic"', '"Noto Sans JP"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF9F6',
+                        nt: { light: '#F4EFFA', base: '#88619A', dark: '#5E3D6E', border: '#E2D4EC' },
+                        nf: { light: '#EBF7F1', base: '#33A474', dark: '#217551', border: '#C7E8D8' },
+                        sj: { light: '#EBF5F9', base: '#4298B4', dark: '#2A6B80', border: '#C6E2EC' },
+                        sp: { light: '#FDF6E7', base: '#E4AE3A', dark: '#A67818', border: '#F5E2B8' },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1E293B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 16Personalities風のグラデーション丸ボタン */
+        .circle-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .circle-btn:hover {
+            transform: scale(1.1);
+        }
+        .circle-btn:active {
+            transform: scale(0.95);
+        }
+        /* キャラクター浮遊アニメーション */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .char-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+        @media print {
+            @page { size: A4; margin: 12mm; }
+            body { background: #fff !important; color: #111827 !important; }
+            header, footer, #view-home, #view-quiz, #view-encyclopedia, #toast,
+            #view-result .bg-slate-900 button, #view-result button { display: none !important; }
+            main { max-width: none !important; padding: 0 !important; }
+            #view-result { display: block !important; max-width: none !important; }
+            #result-hero-card, #view-result .bg-white { break-inside: avoid; box-shadow: none !important; }
+            #result-hero-card { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            .char-float { animation: none !important; }
+            #view-result .bg-slate-900 { color: #111827 !important; background: #f3f4f6 !important; }
+            #view-result .bg-slate-900 p { color: #374151 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- ナビゲーションヘッダー -->
+    <header class="w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group cursor-pointer">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                </div>
+                <div>
+                    <span class="font-maru font-bold text-sm sm:text-base tracking-tight text-slate-800 block leading-none">脳の使い方・16タイプ</span>
+                    <span class="text-[10px] sm:text-xs text-slate-400 font-medium">コミュニケーションOS診断</span>
+                </div>
+            </button>
+
+            <nav class="flex items-center gap-1.5 sm:gap-3">
+                <button onclick="startQuiz()" id="nav-quiz-btn" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer">
+                    診断する
+                </button>
+                <button onclick="navigateTo('encyclopedia')" id="nav-enc-btn" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer">
+                    16タイプ図鑑
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- メインコンテンツエリア -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- =========================================================
+             VIEW 1: ホーム（ヒーロー＆4ファミリー紹介）
+        ========================================================= -->
+        <section id="view-home" class="fade-in space-y-10">
+            <!-- ヒーローカード -->
+            <div class="bg-white rounded-[2rem] p-6 sm:p-12 shadow-sm border border-slate-200/70 relative overflow-hidden">
+                <!-- 背景デコレーション -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-50/80 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-purple-50/80 blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                        <span>🧠 脳科学 × 心理学 × コミュニケーション</span>
+                    </div>
+
+                    <h1 class="font-maru text-2xl sm:text-4xl font-black text-slate-900 leading-snug tracking-tight">
+                        すれ違いの正体は「悪意」ではなく、<br class="hidden sm:inline">
+                        <span class="text-emerald-600">脳の情報処理ルート（OS）</span>の違い。
+                    </h1>
+
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                        16の個性豊かなキャラクターを通して、あなたの「脳の充電回路」「情報の捉え方」「心に届く言葉」を可視化します。自分と相手のOSを知れば、夫婦・職場・異文化の対話が驚くほどラクになります。
+                    </p>
+
+                    <!-- 4ファミリー代表キャラクタープレビュー -->
+                    <div id="hero-lineup" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-xl mx-auto pt-2">
+                        <!-- JSで4ファミリー代表SVGを挿入 -->
+                    </div>
+
+                    <!-- CTAボタン群 -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+                        <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-maru font-bold text-base sm:text-lg shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>無料診断をはじめる（全16問）</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                        </button>
+                        <button onclick="navigateTo('encyclopedia')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-sm sm:text-base transition cursor-pointer">
+                            16タイプ全キャラ図鑑を見る
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 脳の4つの指標（神経科学的背景） -->
+            <div class="space-y-4">
+                <div class="text-center space-y-1">
+                    <h2 class="font-maru text-xl sm:text-2xl font-bold text-slate-900">脳の使い方を決める「4つのスペクトラム」</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">脳の働きは白黒ではなく、一人ひとりの中でグラデーション（モザイク状）に混ざり合っています</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700">01. 充電回路（神経伝達物質）</span>
+                            <span class="font-en font-extrabold text-sm text-slate-400">E vs I</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-base">外向（ドーパミン探索） ↔ 内向（アセチルコリン深耕）</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">外部の刺激や会話でドーパミンを出して充電する脳か、静かな一人の時間でアセチルコリンを働かせて深く内省する脳かの違いです。</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">02. 情報処理ルート（認知の焦点）</span>
+                            <span class="font-en font-extrabold text-sm text-slate-400">S vs N</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-base">感覚（五感リアリティ） ↔ 直観（ネットワーク連想）</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">目の前の具体的な事実や手順を重視する感覚野優位の処理か、全体像や未来の可能性をつなげる連想ネットワーク優位の処理かの違いです。</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700">03. 判断・共鳴回路（意思決定）</span>
+                            <span class="font-en font-extrabold text-sm text-slate-400">T vs F</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-base">思考（論理システム） ↔ 感情（ミラー共鳴）</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">客観的な筋道や問題解決を優先する前頭前野の分析ルートか、相手の感情や場の調和に共鳴する共感ネットワークを優先するかの違いです。</p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700">04. 行動・対話スタイル（環境適応）</span>
+                            <span class="font-en font-extrabold text-sm text-slate-400">J vs P</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-base">判断（見通し設計） ↔ 知覚（柔軟適応）</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">計画を立てて予測可能性を高めることで安心する脳か、状況の変化に合わせて余白を残し柔軟に対応することで力を発揮する脳かの違いです。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 2: 16問診断フロー（16Personalities風丸ボタンUI）
+        ========================================================= -->
+        <section id="view-quiz" class="hidden fade-in max-w-2xl mx-auto space-y-6">
+            <!-- プログレスバー -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/70 space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-bold">
+                    <span id="quiz-axis-label" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">ステップ 1/4</span>
+                    <span id="quiz-progress-num" class="text-slate-500">1 / 16 問目</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300 rounded-full" style="width: 6.25%;"></div>
+                </div>
+            </div>
+
+            <!-- 質問カード -->
+            <div class="bg-white rounded-[2rem] p-6 sm:p-10 shadow-sm border border-slate-200/70 space-y-8 text-center">
+                <div class="space-y-3">
+                    <span id="quiz-scene-tag" class="inline-block text-xs font-medium text-slate-400 bg-slate-50 px-3 py-1 rounded-full">日常のシーン</span>
+                    <h2 id="quiz-question-text" class="font-maru text-lg sm:text-2xl font-bold text-slate-900 leading-relaxed min-h-[4rem] flex items-center justify-center">
+                        質問文がここに表示されます
+                    </h2>
+                </div>
+
+                <!-- 16Personalities風の5段階丸ボタン尺度 -->
+                <div class="space-y-4 pt-2">
+                    <div class="flex items-center justify-between gap-2 sm:gap-4 max-w-md mx-auto px-2" id="quiz-circles">
+                        <!-- 1: 強くそう思う (Emerald) -->
+                        <button type="button" onclick="answerQuestion(1)" data-val="1" aria-label="強くそう思う"
+                            class="circle-btn w-12 h-12 sm:w-16 sm:h-16 rounded-full border-[3px] border-emerald-500 flex items-center justify-center cursor-pointer group">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-40 transition"></span>
+                        </button>
+                        <!-- 2: ややそう思う (Emerald) -->
+                        <button type="button" onclick="answerQuestion(2)" data-val="2" aria-label="ややそう思う"
+                            class="circle-btn w-10 h-10 sm:w-12 sm:h-12 rounded-full border-[3px] border-emerald-400 flex items-center justify-center cursor-pointer group">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 opacity-0 group-hover:opacity-40 transition"></span>
+                        </button>
+                        <!-- 3: どちらともいえない (Slate) -->
+                        <button type="button" onclick="answerQuestion(3)" data-val="3" aria-label="どちらともいえない"
+                            class="circle-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full border-[3px] border-slate-300 flex items-center justify-center cursor-pointer group">
+                            <span class="w-2 h-2 rounded-full bg-slate-400 opacity-0 group-hover:opacity-40 transition"></span>
+                        </button>
+                        <!-- 4: あまりそう思わない (Purple) -->
+                        <button type="button" onclick="answerQuestion(4)" data-val="4" aria-label="あまりそう思わない"
+                            class="circle-btn w-10 h-10 sm:w-12 sm:h-12 rounded-full border-[3px] border-purple-400 flex items-center justify-center cursor-pointer group">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-40 transition"></span>
+                        </button>
+                        <!-- 5: 全くそう思わない (Purple) -->
+                        <button type="button" onclick="answerQuestion(5)" data-val="5" aria-label="全くそう思わない"
+                            class="circle-btn w-12 h-12 sm:w-16 sm:h-16 rounded-full border-[3px] border-purple-500 flex items-center justify-center cursor-pointer group">
+                            <span class="w-3 h-3 rounded-full bg-purple-500 opacity-0 group-hover:opacity-40 transition"></span>
+                        </button>
+                    </div>
+
+                    <div class="flex justify-between items-center max-w-md mx-auto text-xs sm:text-sm font-bold px-1">
+                        <span class="text-emerald-600">そう思う</span>
+                        <span class="text-slate-400 text-xs font-normal">中立</span>
+                        <span class="text-purple-600">そう思わない</span>
+                    </div>
+                </div>
+
+                <!-- 戻る・中断コントロール -->
+                <div class="flex items-center justify-between pt-6 border-t border-slate-100">
+                    <button id="quiz-prev-btn" onclick="prevQuizQuestion()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
+                        ← 前の質問へ
+                    </button>
+                    <span class="text-[11px] text-slate-400">直感で選ぶとより正確に出ます</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: 16タイプ全キャラクター図鑑
+        ========================================================= -->
+        <section id="view-encyclopedia" class="hidden fade-in space-y-10">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">CHARACTER ENCYCLOPEDIA</span>
+                <h2 class="font-maru text-2xl sm:text-3xl font-black text-slate-900">脳の使い方・16タイプ全キャラ図鑑</h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    気になるキャラクターをタップすると、その脳の詳しい情報処理の特徴や、すれ違いを防ぐ「翻訳フレーズ」を見ることができます。
+                </p>
+            </div>
+
+            <!-- 4ファミリーごとのグリッドコンテナ -->
+            <div id="encyclopedia-container" class="space-y-12">
+                <!-- JSで4ファミリー × 4タイプのカードを動的生成 -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 4: 診断結果＆タイプ詳細ページ
+        ========================================================= -->
+        <section id="view-result" class="hidden fade-in max-w-3xl mx-auto space-y-8">
+            
+            <!-- ヒーローバナー（キャラクターイラスト＆コード） -->
+            <div id="result-hero-card" class="rounded-[2rem] p-6 sm:p-10 shadow-sm border relative overflow-hidden transition-colors">
+                <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 relative z-10">
+                    <!-- キャラクターSVGコンテナ -->
+                    <div id="result-avatar" class="w-40 h-40 sm:w-48 sm:h-48 shrink-0 bg-white/90 rounded-3xl p-3 shadow-sm flex items-center justify-center char-float">
+                        <!-- SVG挿入 -->
+                    </div>
+
+                    <div class="text-center sm:text-left space-y-2.5 flex-grow">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                            <span id="result-family-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-white/90 shadow-xs">
+                                ファミリー名
+                            </span>
+                            <span id="result-origin-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/10 text-slate-800">
+                                あなたの診断結果
+                            </span>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div id="result-code" class="font-en text-3xl sm:text-4xl font-extrabold tracking-wider">
+                                INFJ
+                            </div>
+                            <h1 id="result-name" class="font-maru text-2xl sm:text-3xl font-black text-slate-900">
+                                共鳴のビジョナリー
+                            </h1>
+                        </div>
+
+                        <p id="result-catchphrase" class="text-sm sm:text-base font-bold opacity-90">
+                            「言葉の裏にある本当の願いを静かに汲み取る翻訳者」
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4軸スペクトラムバー（グラデーション指標） -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/70 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-maru text-lg font-bold text-slate-900">脳内スペクトラム（4つの傾向バランス）</h2>
+                        <p id="spectrum-subtitle" class="text-xs text-slate-500">※人の脳は固定された箱ではなく、両極のあいだをグラデーションで行き来します</p>
+                    </div>
+                </div>
+                <div id="result-spectrum-bars" class="space-y-5 pt-1">
+                    <!-- JSで動的生成 -->
+                </div>
+            </div>
+
+            <!-- 1. 脳の仕組み・情報処理と充電回路 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/70 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-maru font-black text-base">1</div>
+                    <h2 class="font-maru text-lg sm:text-xl font-bold text-slate-900">この脳の「情報処理ルート」と「充電回路」</h2>
+                </div>
+                <p id="result-brain-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    解説文
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1.5">
+                        <div class="text-xs font-bold text-emerald-700">🔋 バッテリーが回復する瞬間</div>
+                        <p id="result-recharge" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1.5">
+                        <div class="text-xs font-bold text-rose-600">⚡ 脳がオーバーヒートする要因</div>
+                        <p id="result-stress" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. すれ違いポイント＆翻訳フレーズ -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/70 space-y-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-maru font-black text-base">2</div>
+                    <div>
+                        <h2 class="font-maru text-lg sm:text-xl font-bold text-slate-900">対立を防ぐ「意図のすり合わせ翻訳フレーズ」</h2>
+                        <p class="text-xs text-slate-500">夫婦・職場・異文化の場面で、違うOSの相手に誤解されず本音を届ける一言</p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/60 space-y-1.5">
+                    <div class="text-xs font-bold text-amber-800">⚠️ よくあるすれ違いパターン</div>
+                    <p id="result-clash" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <div id="result-phrases" class="space-y-3">
+                    <!-- JSで動的生成 -->
+                </div>
+            </div>
+
+            <!-- 3. 補完関係・相性キャラクター -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/70 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-maru font-black text-base">3</div>
+                    <div>
+                        <h2 class="font-maru text-lg sm:text-xl font-bold text-slate-900">違いを補い合えるパートナータイプ</h2>
+                        <p class="text-xs text-slate-500">タップするとそのキャラクターの脳の使い方も見られます</p>
+                    </div>
+                </div>
+                <div id="result-partners" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- JSで動的生成 -->
+                </div>
+            </div>
+
+            <!-- シェア・アクションカード -->
+            <div class="bg-slate-900 text-white rounded-[2rem] p-6 sm:p-8 shadow-lg space-y-5">
+                <div class="space-y-1.5">
+                    <h3 class="font-maru text-lg sm:text-xl font-bold">noteの記事やSNSで結果をシェアしよう</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        パートナーや家族、職場のメンバーとタイプを見せ合うだけで、「だからあの時噛み合わなかったのか！」と共通言語が生まれます。
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="copyShareResult()" class="flex-1 py-4 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        <span>診断結果をnote・SNS用にコピーする</span>
+                    </button>
+                    <button onclick="shareResultLink()" class="py-4 px-5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition cursor-pointer">
+                        🔗 結果ページを共有
+                    </button>
+                    <button onclick="printResult()" class="py-4 px-5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition cursor-pointer">
+                        🖨️ 印刷・PDF保存
+                    </button>
+                    <button onclick="startQuiz()" class="py-4 px-5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition cursor-pointer">
+                        もう一度診断する
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="border-t border-slate-200/70 bg-white/60 py-6 px-4 text-center text-xs text-slate-400 space-y-1">
+        <p>脳の使い方・16タイプ コミュニケーション診断 ―― 違いを「決めつけ」ではなく「想像力」に変える翻訳ツール</p>
+        <p>※ユングの心理学的類型論、神経伝達物質（ドーパミン・アセチルコリン）の感受性研究、および現代脳科学のスペクトラム理論を参考に構成しています。</p>
+    </footer>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-bold px-5 py-3.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+        <span>コピーしました！</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. 4ファミリー定義 & カスタムSVGキャラクタービルダー
+        // =========================================================================
+        const FAMILIES = {
+            NT: {
+                id: 'NT',
+                name: '分析・設計ファミリー（NT系）',
+                subtitle: '論理システムと全体構造を組み立てる戦略家たち',
+                colorHex: '#88619A',
+                bgLight: 'bg-nt-light',
+                borderClass: 'border-nt-border',
+                textDark: 'text-nt-dark',
+                badgeText: 'text-nt-base',
+                barBg: 'bg-nt-base',
+                types: ['INTJ', 'INTP', 'ENTJ', 'ENTP']
+            },
+            NF: {
+                id: 'NF',
+                name: '共感・調和ファミリー（NF系）',
+                subtitle: '人の心と意味のつながりを紡ぐ対話の架け橋たち',
+                colorHex: '#33A474',
+                bgLight: 'bg-nf-light',
+                borderClass: 'border-nf-border',
+                textDark: 'text-nf-dark',
+                badgeText: 'text-nf-base',
+                barBg: 'bg-nf-base',
+                types: ['INFJ', 'INFP', 'ENFJ', 'ENFP']
+            },
+            SJ: {
+                id: 'SJ',
+                name: '安定・実務ファミリー（SJ系）',
+                subtitle: '確かな事実とルールで安心の土台を守る守護者たち',
+                colorHex: '#4298B4',
+                bgLight: 'bg-sj-light',
+                borderClass: 'border-sj-border',
+                textDark: 'text-sj-dark',
+                badgeText: 'text-sj-base',
+                barBg: 'bg-sj-base',
+                types: ['ISTJ', 'ISFJ', 'ESTJ', 'ESFJ']
+            },
+            SP: {
+                id: 'SP',
+                name: '探索・柔軟ファミリー（SP系）',
+                subtitle: '今この瞬間の体感と柔軟さで突破口を開く冒険家たち',
+                colorHex: '#E4AE3A',
+                bgLight: 'bg-sp-light',
+                borderClass: 'border-sp-border',
+                textDark: 'text-sp-dark',
+                badgeText: 'text-sp-base',
+                barBg: 'bg-sp-base',
+                types: ['ISTP', 'ISFP', 'ESTP', 'ESFP']
+            }
+        };
+
+        // 16タイプごとの個性豊かなSVGキャラクター生成関数（外見・髪型・小道具・表情を個別化）
+        function getCharacterSVG(code) {
+            const configs = {
+                // NT系 (Purple: #88619A)
+                INTJ: { bg: '#F4EFFA', primary: '#88619A', secondary: '#5E3D6E', hair: '#2D2438', skin: '#FDE8D7', glasses: true, prop: 'chess', expr: 'calm', hairStyle: 'sleek' },
+                INTP: { bg: '#F4EFFA', primary: '#9B72B0', secondary: '#6A477D', hair: '#3B3347', skin: '#FDE8D7', glasses: true, prop: 'flask', expr: 'curious', hairStyle: 'messy' },
+                ENTJ: { bg: '#F4EFFA', primary: '#7A518C', secondary: '#4A2B59', hair: '#231B2E', skin: '#FADAC1', glasses: false, prop: 'flag', expr: 'confident', hairStyle: 'sharp' },
+                ENTP: { bg: '#F4EFFA', primary: '#A67BB8', secondary: '#734B85', hair: '#483959', skin: '#FDE8D7', glasses: false, prop: 'bulb', expr: 'wink', hairStyle: 'spiky' },
+
+                // NF系 (Green: #33A474)
+                INFJ: { bg: '#EBF7F1', primary: '#33A474', secondary: '#217551', hair: '#2A3F36', skin: '#FDE8D7', glasses: false, prop: 'lantern', expr: 'gentle', hairStyle: 'long' },
+                INFP: { bg: '#EBF7F1', primary: '#45B887', secondary: '#29875F', hair: '#4A3B32', skin: '#FDE8D7', glasses: false, prop: 'flower', expr: 'dreamy', hairStyle: 'bob' },
+                ENFJ: { bg: '#EBF7F1', primary: '#2B9367', secondary: '#1B6344', hair: '#26332D', skin: '#FADAC1', glasses: false, prop: 'heart', expr: 'warm', hairStyle: 'wavy' },
+                ENFP: { bg: '#EBF7F1', primary: '#52C493', secondary: '#2E9166', hair: '#5C4334', skin: '#FDE8D7', glasses: false, prop: 'sparkle', expr: 'happy', hairStyle: 'puff' },
+
+                // SJ系 (Blue: #4298B4)
+                ISTJ: { bg: '#EBF5F9', primary: '#4298B4', secondary: '#2A6B80', hair: '#253540', skin: '#FADAC1', glasses: true, prop: 'clipboard', expr: 'serious', hairStyle: 'neat' },
+                ISFJ: { bg: '#EBF5F9', primary: '#57ABC7', secondary: '#347A91', hair: '#3E3632', skin: '#FDE8D7', glasses: false, prop: 'tea', expr: 'gentle', hairStyle: 'bob' },
+                ESTJ: { bg: '#EBF5F9', primary: '#35849E', secondary: '#1F5769', hair: '#1E2A33', skin: '#FADAC1', glasses: false, prop: 'megaphone', expr: 'confident', hairStyle: 'sharp' },
+                ESFJ: { bg: '#EBF5F9', primary: '#62B6D1', secondary: '#39839C', hair: '#4F3E35', skin: '#FDE8D7', glasses: false, prop: 'gift', expr: 'warm', hairStyle: 'wavy' },
+
+                // SP系 (Amber/Yellow: #E4AE3A)
+                ISTP: { bg: '#FDF6E7', primary: '#E4AE3A', secondary: '#A67818', hair: '#2E2A24', skin: '#FADAC1', glasses: false, prop: 'wrench', expr: 'cool', hairStyle: 'messy' },
+                ISFP: { bg: '#FDF6E7', primary: '#EDBC4E', secondary: '#B5851F', hair: '#4D3D33', skin: '#FDE8D7', glasses: false, prop: 'palette', expr: 'dreamy', hairStyle: 'long' },
+                ESTP: { bg: '#FDF6E7', primary: '#D99E26', secondary: '#96690E', hair: '#29221A', skin: '#FADAC1', glasses: true, prop: 'lightning', expr: 'confident', hairStyle: 'spiky' },
+                ESFP: { bg: '#FDF6E7', primary: '#F2C55C', secondary: '#BD8C22', hair: '#594233', skin: '#FDE8D7', glasses: false, prop: 'music', expr: 'happy', hairStyle: 'puff' }
+            };
+
+            const c = configs[code] || configs.INFJ;
+
+            // 髪型SVGパーツ
+            let hairBack = '';
+            let hairFront = '';
+            if (c.hairStyle === 'long') {
+                hairBack = `<path d="M58 68 C52 95, 52 135, 62 152 L138 152 C148 135, 148 95, 142 68 Z" fill="${c.hair}"/>`;
+                hairFront = `<path d="M62 66 C65 40, 135 40, 138 66 C132 54, 110 52, 100 62 C90 52, 68 54, 62 66 Z" fill="${c.hair}"/>`;
+            } else if (c.hairStyle === 'bob') {
+                hairBack = `<path d="M58 68 C54 90, 56 118, 66 126 L134 126 C144 118, 146 90, 142 68 Z" fill="${c.hair}"/>`;
+                hairFront = `<path d="M62 68 C64 40, 136 40, 138 68 C126 56, 74 56, 62 68 Z" fill="${c.hair}"/>`;
+            } else if (c.hairStyle === 'spiky') {
+                hairFront = `<path d="M62 72 L56 52 L72 56 L82 36 L98 48 L112 34 L122 52 L140 48 L136 72 C124 56, 76 56, 62 72 Z" fill="${c.hair}"/>`;
+            } else if (c.hairStyle === 'messy') {
+                hairFront = `<path d="M60 72 C56 48, 76 36, 94 42 C104 34, 126 38, 138 56 C144 64, 140 74, 136 74 C122 58, 78 58, 60 72 Z" fill="${c.hair}"/>`;
+            } else if (c.hairStyle === 'puff' || c.hairStyle === 'wavy') {
+                hairBack = `<circle cx="62" cy="78" r="18" fill="${c.hair}"/><circle cx="138" cy="78" r="18" fill="${c.hair}"/>`;
+                hairFront = `<path d="M60 70 C62 38, 138 38, 140 70 C125 55, 75 55, 60 70 Z" fill="${c.hair}"/>`;
+            } else {
+                // sleek / neat / sharp
+                hairFront = `<path d="M62 72 C62 38, 138 38, 138 72 C128 54, 106 54, 96 60 C84 54, 68 58, 62 72 Z" fill="${c.hair}"/>`;
+            }
+
+            // 表情パーツ
+            let eyes = `
+                <circle cx="85" cy="84" r="4.2" fill="#1E293B"/>
+                <circle cx="115" cy="84" r="4.2" fill="#1E293B"/>
+                <circle cx="86.5" cy="82.5" r="1.4" fill="#FFFFFF"/>
+                <circle cx="116.5" cy="82.5" r="1.4" fill="#FFFFFF"/>
+            `;
+            let mouth = `<path d="M92 100 Q100 107 108 100" stroke="#1E293B" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+
+            if (c.expr === 'wink') {
+                eyes = `
+                    <circle cx="85" cy="84" r="4.2" fill="#1E293B"/>
+                    <circle cx="86.5" cy="82.5" r="1.4" fill="#FFFFFF"/>
+                    <path d="M110 84 Q115 79 120 84" stroke="#1E293B" stroke-width="3" stroke-linecap="round" fill="none"/>
+                `;
+                mouth = `<path d="M91 99 Q100 109 110 98" stroke="#1E293B" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+            } else if (c.expr === 'happy') {
+                eyes = `
+                    <path d="M80 84 Q85 78 90 84" stroke="#1E293B" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    <path d="M110 84 Q115 78 120 84" stroke="#1E293B" stroke-width="3" stroke-linecap="round" fill="none"/>
+                `;
+                mouth = `<path d="M90 98 Q100 112 110 98 Z" fill="#E11D48"/>`;
+            } else if (c.expr === 'calm' || c.expr === 'serious' || c.expr === 'cool') {
+                mouth = `<path d="M93 102 L107 101" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>`;
+            }
+
+            // メガネ
+            const glassesSVG = c.glasses ? `
+                <g stroke="#1E293B" stroke-width="2.5" fill="rgba(255,255,255,0.25)">
+                    <rect x="73" y="76" width="22" height="15" rx="4"/>
+                    <rect x="105" y="76" width="22" height="15" rx="4"/>
+                    <line x1="95" y1="83" x2="105" y2="83"/>
+                </g>
+            ` : '';
+
+            // 小道具バッジ（右下に配置）
+            const propsMap = {
+                chess: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><path d="M13 26 H23 M15 26 L16 16 L13 13 L18 9 L23 13 L20 16 L21 26" fill="${c.primary}"/></g>`,
+                flask: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><path d="M15 10 H21 M16 10 V15 L11 24 H25 L20 15 V10" stroke="${c.primary}" stroke-width="2.2" fill="none"/><path d="M13 21 H23 L25 24 H11 Z" fill="${c.primary}"/></g>`,
+                flag: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><line x1="13" y1="10" x2="13" y2="27" stroke="${c.primary}" stroke-width="2.5"/><path d="M13 11 L25 15 L13 19 Z" fill="${c.primary}"/></g>`,
+                bulb: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><circle cx="18" cy="16" r="6" fill="#FBBF24"/><rect x="15" y="22" width="6" height="4" rx="1" fill="${c.primary}"/></g>`,
+                lantern: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><rect x="13" y="13" width="10" height="12" rx="3" fill="#FDE68A" stroke="${c.primary}" stroke-width="2"/><circle cx="18" cy="19" r="2.5" fill="#F59E0B"/></g>`,
+                flower: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><circle cx="18" cy="13" r="3.5" fill="#F472B6"/><circle cx="13" cy="18" r="3.5" fill="#F472B6"/><circle cx="23" cy="18" r="3.5" fill="#F472B6"/><circle cx="18" cy="23" r="3.5" fill="#F472B6"/><circle cx="18" cy="18" r="3" fill="#FBBF24"/></g>`,
+                heart: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><path d="M18 25 C18 25 10 19 10 14 C10 11 12.5 9.5 15 9.5 C16.6 9.5 17.5 10.5 18 11.5 C18.5 10.5 19.4 9.5 21 9.5 C23.5 9.5 26 11 26 14 C26 19 18 25 18 25 Z" fill="#F43F5E"/></g>`,
+                sparkle: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><path d="M18 9 L20.5 15.5 L27 18 L20.5 20.5 L18 27 L15.5 20.5 L9 18 L15.5 15.5 Z" fill="#FBBF24"/></g>`,
+                clipboard: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><rect x="12" y="11" width="12" height="15" rx="2" fill="${c.primary}"/><line x1="15" y1="16" x2="21" y2="16" stroke="#FFF" stroke-width="2"/><line x1="15" y1="20" x2="21" y2="20" stroke="#FFF" stroke-width="2"/></g>`,
+                tea: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><path d="M12 15 H23 V21 C23 23.5 21 25 17.5 25 C14 25 12 23.5 12 21 Z" fill="${c.primary}"/><path d="M23 16 H25 C26 16 26 20 25 20 H23" stroke="${c.primary}" stroke-width="2" fill="none"/></g>`,
+                megaphone: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><path d="M11 16 L23 11 V25 L11 20 Z" fill="${c.primary}"/></g>`,
+                gift: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><rect x="11" y="14" width="14" height="11" rx="1.5" fill="${c.primary}"/><line x1="18" y1="14" x2="18" y2="25" stroke="#FFF" stroke-width="2"/><line x1="11" y1="19" x2="25" y2="19" stroke="#FFF" stroke-width="2"/></g>`,
+                wrench: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><path d="M13 23 L22 14 M20 11 A4 4 0 1 1 25 16" stroke="${c.secondary}" stroke-width="3" stroke-linecap="round" fill="none"/></g>`,
+                palette: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><circle cx="18" cy="18" r="8" fill="#FDE68A" stroke="${c.secondary}" stroke-width="1.5"/><circle cx="15" cy="15" r="1.8" fill="#EF4444"/><circle cx="21" cy="15" r="1.8" fill="#3B82F6"/><circle cx="15" cy="21" r="1.8" fill="#10B981"/></g>`,
+                lightning: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><path d="M19 9 L12 19 H18 L16 27 L24 17 H18 Z" fill="${c.primary}"/></g>`,
+                music: `<g transform="translate(136, 124)"><circle cx="18" cy="18" r="18" fill="#FFF" stroke="${c.primary}" stroke-width="2.5"/><circle cx="14" cy="22" r="3" fill="${c.secondary}"/><path d="M17 22 V12 L24 10 V19" stroke="${c.secondary}" stroke-width="2.5" fill="none"/></g>`
+            };
+
+            return `
+                <svg viewBox="0 0 200 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 背景サークル -->
+                    <circle cx="100" cy="95" r="74" fill="${c.bg}"/>
+                    <!-- 体（ウェア） -->
+                    <path d="M48 168 C50 133, 74 122, 100 122 C126 122, 150 133, 152 168 Z" fill="${c.primary}"/>
+                    <path d="M84 128 L100 147 L116 128" fill="${c.secondary}" opacity="0.35"/>
+                    <!-- 大きな頭とまんまる顔 -->
+                    <g transform="translate(-28,-20) scale(1.28)">
+                        ${hairBack}
+                        <rect x="66" y="52" width="68" height="66" rx="32" fill="${c.skin}"/>
+                        <ellipse cx="77" cy="94" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.65"/>
+                        <ellipse cx="123" cy="94" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.65"/>
+                        ${eyes}
+                        ${mouth}
+                        ${hairFront}
+                        ${glassesSVG}
+                    </g>
+                    <path d="M91 132 L100 139 L109 132 L106 148 L94 148 Z" fill="#FFFFFF" opacity=".8"/>
+                    <!-- キャラクター小道具バッジ -->
+                    ${propsMap[c.prop] || ''}
+                </svg>
+            `;
+        }
+
+        // =========================================================================
+        // 2. 全16タイプの脳OS＆コミュニケーションデータベース
+        // =========================================================================
+        const TYPES_DATA = {
+            // --- NT系：分析・設計ファミリー ---
+            INTJ: {
+                code: 'INTJ', family: 'NT', name: '孤高の設計者',
+                catchphrase: '「本質と未来の構造を見抜く、静かなる戦略家」',
+                brainDesc: '外部の刺激を最小限に抑え（アセチルコリン優位）、脳内の広大なネットワークで長期的な因果関係やシステム構造をシミュレーションする脳です。表面的な雑談よりも「なぜそうなるのか」「どうすれば根本的に解決するか」という本質的な対話で最も輝きます。',
+                recharge: '誰にも邪魔されない静かな空間で、読書や思考の整理に没頭する時間。予定のない一人の夜。',
+                stress: '目的のわからない会議や、感情論だけで結論が出ない長話、急な予定変更が続くと脳が強く消耗します。',
+                clash: '良かれと思って「最も合理的な解決策」を提示しただけなのに、共感型（F）の相手から「冷たい」「気持ちをわかってくれない」と受け取られがちです。',
+                phrases: [
+                    { target: '共感重視（F）のパートナー・同僚へ', text: '「解決策を考えるのは得意なんだけど、まずはあなたの気持ちをちゃんと受け止めたいから、今の辛い気持ちをそのまま聞かせてくれる？」' },
+                    { target: '外向・雑談好き（E）な相手へ', text: '「今は頭の中で考えを整理している最中だから、30分だけ静かに集中させてね。まとまったらぜひ意見交換しよう！」' }
+                ],
+                partners: ['ENFP', 'ENTP']
+            },
+            INTP: {
+                code: 'INTP', family: 'NT', name: '真理の探究者',
+                catchphrase: '「あらゆる矛盾と仕組みを解き明かす知的好奇心の塊」',
+                brainDesc: '内向的な思考回路と直観ネットワークを組み合わせ、物事の原理やパターンを自分の納得いくまで分析し続ける脳です。既存の「常識」や「暗黙の了解」を鵜呑みにせず、常に「本当にそうだろうか？」と多角的な視点を持ちます。',
+                recharge: '興味のあるテーマについて調べたり、頭の中でアイデアのパズルを組み立てたりする自由な一人時間。',
+                stress: '「昔からそういうルールだから」と理由のない同調圧力を強いられたり、細かな事務作業に追われたりすること。',
+                clash: '純粋な好奇心から「それって矛盾してない？」と質問したつもりが、相手には「批判された・否定された」と受け取られることがあります。',
+                phrases: [
+                    { target: 'ルール・安定重視（SJ）の相手へ', text: '「ルールを壊したいわけではなくて、仕組みの背景を知るともっと納得して動けるんだ。なぜこのやり方になっているのか教えてもらえる？」' },
+                    { target: '感情・調和重視（F）の相手へ', text: '「今の質問はあなたを責めたいわけじゃなくて、純粋に仕組みが気になって聞いただけなんだ。嫌な気持ちにさせてたらごめんね！」' }
+                ],
+                partners: ['ENTJ', 'ENFJ']
+            },
+            ENTJ: {
+                code: 'ENTJ', family: 'NT', name: '未来の指揮官',
+                catchphrase: '「ビジョンを現実のゴールへと導くパワフルな推進力」',
+                brainDesc: '対話や議論を通じてドーパミンを活性化させながら、全体のゴールと最短ルートを瞬時に設計する脳です。課題を前にすると「どうすれば突破できるか」と前頭前野がフル回転し、周囲を巻き込んで前進する力に長けています。',
+                recharge: '目標に向かって手応えのある議論を交わすこと、課題を解決して達成感を味わうこと。',
+                stress: '結論が先延ばしにされる停滞感や、誰も決断を下さない曖昧な状態が続くこと。',
+                clash: '効率とゴールを急ぐあまり、相手の感情が追いつく前の「余白」を飛び越えてしまい、相手にプレッシャーを与えてしまうことがあります。',
+                phrases: [
+                    { target: '内向・慎重（I）なパートナー・部下へ', text: '「今すぐ結論を出さなくても大丈夫だよ。あなたの視点もすごく大事にしたいから、明日までにゆっくり考えを聞かせてもらえる？」' },
+                    { target: '共感重視（F）の相手へ', text: '「いつも頑張ってくれてありがとう。その上で、二人がもっと楽になるための改善案を一緒に考えてもいいかな？」' }
+                ],
+                partners: ['INTP', 'INFP']
+            },
+            ENTP: {
+                code: 'ENTP', family: 'NT', name: 'アイデアの発明家',
+                catchphrase: '「常識の枠を軽やかに飛び越える知的なトリックスター」',
+                brainDesc: '新しい刺激や異なるアイデア同士を結びつけることでドーパミンが湧き出る脳です。人と議論しながら発想を広げる「ブレインストーミング」が得意で、どんなトラブルも「面白い実験」として楽しむ柔軟性を持っています。',
+                recharge: '気の合う仲間と「もし〇〇だったら？」と自由なアイデアを語り合う刺激的な時間。',
+                stress: '単調なルーティンワークの繰り返しや、自由な発想を「前例がない」と最初から封じられる環境。',
+                clash: '議論を楽しむつもりで「あえて反対の視点」を出しただけなのに、相手が本気の対立だと受け止めて傷ついてしまうことがあります。',
+                phrases: [
+                    { target: '計画・安定重視（SJ）の相手へ', text: '「今はアイデアを広げるブレスト中だから自由に喋ってるけど、最終的に守るべき現実的なラインはちゃんと一緒に決めよう！」' },
+                    { target: '共感重視（F）の相手へ', text: '「あなたの意見を否定したいわけじゃなくて、別の角度からも見てみたくなっただけなんだ。方向性自体はすごく賛成だよ！」' }
+                ],
+                partners: ['INFJ', 'INTJ']
+            },
+
+            // --- NF系：共感・調和ファミリー ---
+            INFJ: {
+                code: 'INFJ', family: 'NF', name: '共鳴のビジョナリー',
+                catchphrase: '「言葉の裏にある本当の願いを静かに汲み取る翻訳者」',
+                brainDesc: '他者の感情に共鳴するミラーニューロン系と、物事の深い意味をつなぐ直観ネットワークが高度に連携する脳です。表面的な言葉よりも「相手が本当は何に傷つき、何を求めているか」という背景や意図を直感的に察知します。',
+                recharge: '静かな場所で一人の時間を過ごし、心の中に入ってきた他人の感情をリセットして自分の軸に戻る時間。',
+                stress: '騒がしい環境や表面的な社交辞令の連続、または誰かが理不尽に傷つけられている場面を見続けること。',
+                clash: '相手の気持ちを先回りして配慮しすぎるあまり、自分の本音や限界を言葉にするのが遅れ、ある日突然シャットダウンしてしまうことがあります。',
+                phrases: [
+                    { target: '論理・解決重視（T）のパートナー・同僚へ', text: '「頭では理屈がわかっているんだけど、今は心が追いつく時間がほしいんだ。アドバイスはいらないから、まず気持ちだけ聞いてもらえる？」' },
+                    { target: '外向・行動派（E）の相手へ', text: '「一緒にいるのは楽しいんだけど、少し情報過多で脳が疲れちゃった。少し一人になって充電したら、また元気に話せるよ！」' }
+                ],
+                partners: ['ENTP', 'ENFP']
+            },
+            INFP: {
+                code: 'INFP', family: 'NF', name: '静かなる理想主義者',
+                catchphrase: '「一人ひとりの尊厳と心の物語を大切にする詩人」',
+                brainDesc: '自分の内面にある深い価値観や感情（アセチルコリン・内省回路）と、豊かな想像力を結びつけて世界を感じる脳です。他人の痛みや喜びに自分のことのように寄り添う、繊細で温かい共感力を持っています。',
+                recharge: '音楽や物語に触れたり、自然の中を散歩したりしながら、誰にも評価されない自由な空想に浸る時間。',
+                stress: '自分の大切にしている価値観を踏みにじられることや、ギスギスした競争・批判の多い環境に置かれること。',
+                clash: '相手を傷つけたくない優しさから「どちらでもいいよ」と合わせ続け、後から一人でモヤモヤを抱え込んでしまうことがあります。',
+                phrases: [
+                    { target: '論理・効率重視（T/J）の相手へ', text: '「うまく言葉にまとまっていないんだけど、私にとってはここが一番大切にしたいポイントなんだ。少しゆっくり話す時間をもらえる？」' },
+                    { target: '現実・実務重視（S）の相手へ', text: '「具体的な段取りを考えてくれて助かるよ！その上で、お互いが気持ちよく動けるやり方も一緒に探せたら嬉しいな」' }
+                ],
+                partners: ['ENFJ', 'ENTJ']
+            },
+            ENFJ: {
+                code: 'ENFJ', family: 'NF', name: '調和の導き手',
+                catchphrase: '「人々の可能性と笑顔をつなぐ温かいリーダー」',
+                brainDesc: '人との温かい交流によってドーパミンとオキシトシン（絆ホルモン）が活性化し、その場にいる全員の感情の動きを自然にキャッチする脳です。相手の良さを見つけて励まし、チームや家族の空気を明るく整える天才です。',
+                recharge: '大切な人たちと心を通わせる深い対話をすること、誰かの役に立てたと実感できる瞬間。',
+                stress: '人間関係の対立や冷え切った空気を放置すること、また「人のため」を優先しすぎて自分の時間がゼロになること。',
+                clash: '良かれと思って相手の世話を焼きすぎたり、相手の問題まで背負い込んだりして、自律を重んじる相手（T/P）から「少し干渉が強い」と感じられることがあります。',
+                phrases: [
+                    { target: '自立・論理重視（INTP/ISTP）の相手へ', text: '「心配でつい口を出しすぎちゃったけど、あなたのやり方を信頼してるよ！何か手伝えることがあったらいつでも声をかけてね」' },
+                    { target: '内向・静寂型（I）の相手へ', text: '「いつもありがとう。今日は無理に話さなくても大丈夫だから、あなたのペースでゆっくり過ごしてね」' }
+                ],
+                partners: ['INFP', 'ISFP']
+            },
+            ENFP: {
+                code: 'ENFP', family: 'NF', name: '共感の冒険家',
+                catchphrase: '「ワクワクする未来と人の心を結びつける太陽」',
+                brainDesc: '新しい出会いやアイデアに触れることでドーパミンが溢れ出し、相手の魅力や可能性を直感的に見つけ出す脳です。言葉のキャッチボールを通じてお互いの心が開いていく瞬間を何よりも楽しみます。',
+                recharge: '気の置けない友人やパートナーと笑いながら語り合うこと、新しい場所や文化に触れること。',
+                stress: '細かいルールで縛られること、感情を抑え込んで機械的に作業し続けること。',
+                clash: '話しながら次々と連想が広がるため、結論や事実を重視する相手（ST型）から「結局、一番言いたいことは何？」と戸惑われることがあります。',
+                phrases: [
+                    { target: '事実・計画重視（SJ）の相手へ', text: '「今ちょっとアイデアが溢れて話が飛んじゃった！一番伝えたい結論は〇〇なんだけど、具体的な進め方も一緒に相談させて！」' },
+                    { target: '静寂・内省型（I）の相手へ', text: '「オチはないんだけど、今日すごく嬉しいことがあって聞いてほしかったんだ！聞き流すだけで全然大丈夫だよ〜！」' }
+                ],
+                partners: ['INTJ', 'INFJ']
+            },
+
+            // --- SJ系：安定・実務ファミリー ---
+            ISTJ: {
+                code: 'ISTJ', family: 'SJ', name: '誠実なる守護者',
+                catchphrase: '「確かな事実と責任感で日常の安心を支える大黒柱」',
+                brainDesc: '過去の経験と目の前の具体的な事実を丁寧に照合し、最も確実でミスのないルートを選ぶ脳です。言葉よりも「約束を守ること」「行動で示すこと」に深い誠実さを込めるタイプです。',
+                recharge: '予定通りにタスクを終えたあとの静かな休息時間、整頓された落ち着く空間での一人時間。',
+                stress: '約束やルールが曖昧なまま物事が進むこと、土壇場での無計画な方針変更。',
+                clash: '「常識やルールを守るのが愛情・誠実さ」と考えるため、柔軟さや気分を優先する相手（P型）に対して「無責任だ」とストレスを感じやすい傾向があります。',
+                phrases: [
+                    { target: '柔軟・直観型（NP）のパートナー・同僚へ', text: '「自由に動くのもいいと思うけど、時間と予算の『これだけは守るライン』だけ先に決めておけると、私も安心して楽しめるんだ」' },
+                    { target: '共感重視（F）の相手へ', text: '「不器用で言葉が足りないかもしれないけど、あなたのことを大切に思っているからこそ、しっかり準備しておきたいんだ」' }
+                ],
+                partners: ['ESFP', 'ESTP']
+            },
+            ISFJ: {
+                code: 'ISFJ', family: 'SJ', name: '慈愛のサポーター',
+                catchphrase: '「細やかな気配りと記憶力で大切な人を守る縁の下の力持ち」',
+                brainDesc: '相手が過去に言った何気ない好みや困りごとをしっかりと記憶し、具体的な行動でそっと支える脳です。静かな環境で相手の表情や声のトーンの小さな変化に気づく、温かい観察眼を持っています。',
+                recharge: '気心の知れた家族や友人と穏やかに過ごす時間、あるいは自宅でゆっくりお茶を飲みながらくつろぐ時間。',
+                stress: '感謝のないまま当たり前に頼られ続けること、激しい口論や攻撃的な空気の中に置かれること。',
+                clash: '「言わなくても気づいて動いてあげる」優しさを持っている分、相手が何も気づかないと「私ばかり我慢している」と孤独を抱えやすくなります。',
+                phrases: [
+                    { target: '論理・自立型（NT）の相手へ', text: '「察してほしいと思って黙ってたんだけど、実は今ちょっと疲れていて、〇〇を手伝ってもらえるとすごく助かるんだ」' },
+                    { target: '外向・マイペース型（EP）の相手へ', text: '「いつも楽しんでる姿を見るのは嬉しいよ！ただ、明日の予定だけは今日のうちに確認しておけると安心できるな」' }
+                ],
+                partners: ['ESTP', 'ESFP']
+            },
+            ESTJ: {
+                code: 'ESTJ', family: 'SJ', name: '秩序のオーガナイザー',
+                catchphrase: '「明確なルールと行動力で場をまとめる頼れる司令塔」',
+                brainDesc: '現実の課題に対して「誰が・いつ・何をするか」を素早く構造化し、周囲と連携してテキパキと片付けることでドーパミンが働く脳です。曖昧さをなくし、公平でわかりやすいルールを作ることで全員を守ろうとします。',
+                recharge: 'やるべき仕事を綺麗に片付けたあとの達成感、信頼できる仲間や家族との賑やかな食事。',
+                stress: '誰も責任を取らずに話が堂々巡りすること、決まったルールがなし崩しに破られること。',
+                clash: '良かれと思って「正しいやり方」をはっきり伝えるため、繊細な相手（INFP/ISFPなど）には「怒られた・支配された」と強く響きすぎることがあります。',
+                phrases: [
+                    { target: '繊細・共感重視（NF）の相手へ', text: '「言い方が少しキツく聞こえたかもしれないけど、あなたを責めたいわけじゃなくて、一緒に一番いい形を作りたいと思ってるんだ」' },
+                    { target: '柔軟・マイペース型（P）の相手へ', text: '「やり方はあなたの自由にお任せするね！ただ、完了のタイミングだけ『何時までに』とすり合わせておこう」' }
+                ],
+                partners: ['ISFP', 'ISTP']
+            },
+            ESFJ: {
+                code: 'ESFJ', family: 'SJ', name: '温もりのホスト',
+                catchphrase: '「日常の小さな挨拶と気遣いでコミュニティを育む太陽」',
+                brainDesc: '周囲の人の表情や反応に敏感で、みんなが孤立せず心地よく過ごせるように声をかけ続けることでエネルギーが湧く脳です。地域のつながりや家族のイベントなど、「顔の見える温かい関係」を作る名手です。',
+                recharge: '友人や家族と近況を語り合い、笑い合う時間。「ありがとう」「助かったよ」と感謝を交わし合う瞬間。',
+                stress: '周囲から無視されたり、悪意なくそっけない態度をとられたりすること、場の空気が冷え切っている状態。',
+                clash: '良かれと思って世話を焼いたり相談に乗ったりしたとき、相手（T型など）が「ただ事実を報告しただけ」だと温度差に寂しさを感じることがあります。',
+                phrases: [
+                    { target: '論理・冷静型（ISTJ/INTJ）の相手へ', text: '「あなたは言葉少なめだけど誠実な人だってわかってるよ！ただ、たまに『ありがとう』って言葉でも聞けると私がすごく喜ぶんだ」' },
+                    { target: '一人の時間が必要な（I）相手へ', text: '「今日はゆっくり一人になりたい日だよね。無理に話さなくて大丈夫だから、何かあったらいつでも声かけてね！」' }
+                ],
+                partners: ['ISTP', 'ISFP']
+            },
+
+            // --- SP系：探索・柔軟ファミリー ---
+            ISTP: {
+                code: 'ISTP', family: 'SP', name: '冷静なる職人',
+                catchphrase: '「最小限の言葉と確かな観察眼で本質を射抜くリアリスト」',
+                brainDesc: '余計な感情や装飾を削ぎ落とし、「今、目の前で何が起きているか」「どうすれば一番シンプルに機能するか」を冷静に見極める脳です。トラブルが起きたときほどパニックにならず、静かに解決策を見つけ出します。',
+                recharge: '誰にも干渉されない一人の時間、手を動かして何かを作ったり、趣味やスポーツに没頭したりする時間。',
+                stress: '感情的な長話や、細かいルールで行動をいちいち管理・監視されること。',
+                clash: '無駄な言葉を省いて単刀直入に話すため、共感やプロセスを重視する相手（F型）から「冷たい」「興味がないの？」と誤解されがちです。',
+                phrases: [
+                    { target: '共感・対話重視（NF）のパートナーへ', text: '「口数は少ないけど、ちゃんと話は聞いてるよ。今すぐ解決策を言うより、まずは聞くだけでいいかな？」' },
+                    { target: '計画・管理重視（SJ）の相手へ', text: '「細かい手順は任せてもらえると一番うまくやれるんだ。ゴールと期限だけ教えてもらえれば必ず間に合わせるよ」' }
+                ],
+                partners: ['ESFJ', 'ESTJ']
+            },
+            ISFP: {
+                code: 'ISFP', family: 'SP', name: '感性のアーティスト',
+                catchphrase: '「今この瞬間の心地よさと美しさを大切にする自由な魂」',
+                brainDesc: '五感から入ってくる色彩・音・空気感と、自分の内面の優しい価値観を静かに味わう脳です。言葉で理屈を並べるよりも、穏やかな態度やセンス、行動そのもので相手への敬意や愛情を表現します。',
+                recharge: '美しい景色や音楽に触れる時間、好きなことにマイペースに没頭する静かで自由な休日。',
+                stress: '厳格なスケジュールで分刻みに縛られること、強い言葉で批判されたり比較されたりすること。',
+                clash: '相手を尊重するあまり自分の意見を主張しないため、議論好きな相手（NT/ESTJ）から「何を考えているかわからない」と迫られると萎縮してしまいます。',
+                phrases: [
+                    { target: '論理・議論好き（NT）の相手へ', text: '「その場でパッと理屈で答えるのは苦手なんだけど、今感じたことを私なりの言葉でゆっくり伝えてもいいかな？」' },
+                    { target: '計画重視（SJ）のパートナーへ', text: '「計画を立ててくれてありがとう！ただ、当日はその時の体調や気分でちょっと寄り道できる余白があるとすごく嬉しいな」' }
+                ],
+                partners: ['ENFJ', 'ESFJ']
+            },
+            ESTP: {
+                code: 'ESTP', family: 'SP', name: '瞬発力の突破者',
+                catchphrase: '「まず動きながら最適解をつかみ取る行動のスペシャリスト」',
+                brainDesc: '五感の情報をダイレクトに運動・行動へとつなげる「短い神経処理ルート」と、刺激に強いドーパミン回路を持つ脳です。机上の空論よりも「まずやってみる」ことで周囲の空気を一気に変えるエネルギーがあります。',
+                recharge: '体を動かすこと、新しい場所へ出かけること、仲間とテンポよく笑い合うアクティブな時間。',
+                stress: '長い会議や細かい書類作業ばかりで、体を動かしたり即座に反応したりできない退屈な状態。',
+                clash: 'テンポよく結論や行動に移ろうとするため、慎重に考えてから話したい内向型（I）や、感情の整理に時間がかかる相手（F）を置き去りにすることがあります。',
+                phrases: [
+                    { target: '慎重・内省型（INFJ/INTJ）の相手へ', text: '「俺（私）はすぐ動きたくなっちゃうタイプだから、一旦ストップしてあなたの慎重な意見も聞かせて！ブレーキ役になってくれると助かる」' },
+                    { target: '共感重視（F）のパートナーへ', text: '「すぐ解決しようと動いちゃったけど、まずは話をもっとじっくり聞いた方がよかったよね。ごめん、続きを聞かせて！」' }
+                ],
+                partners: ['ISFJ', 'ISTJ']
+            },
+            ESFP: {
+                code: 'ESFP', family: 'SP', name: '喜びのエンターテイナー',
+                catchphrase: '「今この瞬間を最高の笑顔に変える天性のムードメーカー」',
+                brainDesc: '五感の楽しさや人との明るいやり取りによってドーパミンが全開になり、その場の空気をパッと華やかにする脳です。難しい理屈よりも「今、目の前の人が笑っているか、心地よいか」を直感的に大切にする優しさを持っています。',
+                recharge: '友人や家族と美味しいものを食べたり、音楽やイベントを楽しんだりして感情を思いきり共有すること。',
+                stress: '重苦しい雰囲気の中で将来の不安ばかりを語り合うこと、一人で黙々と単調な作業を続けること。',
+                clash: '空気を明るくしようと冗談を言ったり話題を変えたりしたとき、深刻に悩んでいる相手（IJ型など）から「真剣に聞いてくれていない」と誤解されることがあります。',
+                phrases: [
+                    { target: '深刻・内省型（INTJ/ISTJ）の相手へ', text: '「元気を出してほしくて明るく振る舞っちゃったけど、本当はすごく心配してるんだ。真面目な話モードでちゃんと聞くよ！」' },
+                    { target: '計画・節約重視（SJ）のパートナーへ', text: '「今を楽しむのも大事にしたいけど、将来の安心もちゃんと考えてるよ！『使っていい予算』だけ一緒に決めておこう！」' }
+                ],
+                partners: ['ISTJ', 'ISFJ']
+            }
+        };
+
+        // =========================================================================
+        // 3. 16問診断質問データ（4軸 × 4問）
+        // =========================================================================
+        // pole: 'L' = 左極 (I, S, T, J), 'R' = 右極 (E, N, F, P)
+        // 回答値 val: 1(強くそう思う) 〜 5(全くそう思わない)
+        // val=1 のときその質問の pole 側に +2点、val=2 で +1点、val=3 で 0点、val=4 で逆極に +1点、val=5 で逆極に +2点
+        const QUIZ_QUESTIONS = [
+            // --- 軸0: E (R) vs I (L) [充電回路] ---
+            { axis: 0, pole: 'L', scene: 'エネルギーの回復', text: '大勢で賑やかに過ごしたあとは、誰にも気を遣わない「静かな一人時間」がないとバッテリーが切れてしまう。' },
+            { axis: 0, pole: 'R', scene: '思考の整理プロセス', text: 'モヤモヤした悩みやアイデアは、一人で考え込むよりも「誰かに声に出して話しながら」の方がスッキリ整理できる。' },
+            { axis: 0, pole: 'L', scene: '会話のペース', text: '会議や話し合いでは、その場で思いついたことをすぐ口にするより、頭の中でしっかり練ってから発言したい。' },
+            { axis: 0, pole: 'R', scene: '休日の過ごし方', text: '休日に誰とも話さず一日中家にいると、かえって退屈や無気力を感じてしまい、外に出たくなる。' },
+
+            // --- 軸1: S (L) vs N (R) [情報処理ルート] ---
+            { axis: 1, pole: 'L', scene: '新しいルールや仕事の説明', text: '新しいことを始めるときは、「全体の抽象的な理念」よりも「具体的に何をどうするかという手順や実例」を先に知りたい。' },
+            { axis: 1, pole: 'R', scene: '会話や出来事の捉え方', text: '人の話を聞くとき、表面的な言葉の事実そのものよりも「その裏にある意図や、今後のつながり」に自然と意識が向く。' },
+            { axis: 1, pole: 'L', scene: '観察と記憶', text: 'これまでの経験や目の前にある確かなデータを重視し、「実現可能かどうか」を現実的に判断する方だ。' },
+            { axis: 1, pole: 'R', scene: '発想の広がり', text: '一つの出来事から「もしこうなったら面白いかも」と、まだ起きていない未来の可能性やパターンを連想することが多い。' },
+
+            // --- 軸2: T (L) vs F (R) [判断・共鳴回路] ---
+            { axis: 2, pole: 'R', scene: '大切な人からの相談', text: '家族や友人が落ち込んでいるときは、解決策をアドバイスするよりも、まず「辛かったね」と気持ちに寄り添うことを最優先する。' },
+            { axis: 2, pole: 'L', scene: '意見が対立したとき', text: '話し合いで意見が割れたときは、その場の空気や感情よりも「客観的にどちらの筋が通っているか・公平か」を基準に決めたい。' },
+            { axis: 2, pole: 'R', scene: '言葉の受け取り方', text: 'どれほど正しい正論であっても、言い方が冷たかったり配慮が足りなかったりすると、心が防衛反応を起こして受け入れにくくなる。' },
+            { axis: 2, pole: 'L', scene: 'フィードバックの好み', text: '人から指摘やアドバイスを受けるときは、遠回しな気遣いよりも「結論と改善点」をストレートに伝えてもらう方が助かる。' },
+
+            // --- 軸3: J (L) vs P (R) [行動・対話スタイル] ---
+            { axis: 3, pole: 'L', scene: '旅行や休日の計画', text: '旅行や週末の予定は、大まかなスケジュールや予約が事前に決まっていて「見通しが立っている状態」が一番リラックスできる。' },
+            { axis: 3, pole: 'R', scene: '急な予定変更への反応', text: '決まっていた予定が急に変更になっても、あまりストレスを感じず「じゃあ別のことをしよう！」と柔軟に切り替えられる。' },
+            { axis: 3, pole: 'L', scene: 'タスクの進め方', text: 'やるべきことはリスト化して優先順位を決め、一つずつ完了させてから次の楽しみや休憩に入りたい。' },
+            { axis: 3, pole: 'R', scene: '日常の余白', text: 'きっちりルールや時間割で縛られるよりも、その時の気分や状況に合わせて動ける「余白」がある方が力を発揮できる。' }
+        ];
+
+        // 状態管理
+        let currentQIndex = 0;
+        let userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+        let currentResultShareText = "";
+
+        // =========================================================================
+        // 4. 画面遷移＆初期化ロジック
+        // =========================================================================
+        function initApp() {
+            // ホーム画面の4ファミリー代表キャラクターを描画
+            const lineupEl = document.getElementById('hero-lineup');
+            const reps = [
+                { code: 'INTJ', label: '分析・設計', color: 'text-purple-700 bg-purple-50' },
+                { code: 'INFJ', label: '共感・調和', color: 'text-emerald-700 bg-emerald-50' },
+                { code: 'ISFJ', label: '安定・実務', color: 'text-sky-700 bg-sky-50' },
+                { code: 'ENFP', label: '探索・柔軟', color: 'text-amber-700 bg-amber-50' }
+            ];
+            lineupEl.innerHTML = reps.map(r => `
+                <button onclick="openTypeDetail('${r.code}', false)" class="group flex flex-col items-center p-2 rounded-2xl hover:bg-slate-50 transition cursor-pointer">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-105 transition">
+                        ${getCharacterSVG(r.code)}
+                    </div>
+                    <span class="mt-1 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold ${r.color}">${r.label}</span>
+                </button>
+            `).join('');
+
+            // 16タイプ全キャラクター図鑑を構築
+            renderEncyclopedia();
+
+            // 共有URLから診断結果を復元
+            const params = new URLSearchParams(window.location.search);
+            const sharedCode = params.get('result');
+            if (sharedCode && TYPES_DATA[sharedCode]) {
+                const raw = (params.get('scores') || '').split(',').map(Number);
+                const scores = raw.length === 4 && raw.every(n => Number.isFinite(n) && n >= 0 && n <= 100)
+                    ? raw : null;
+                openTypeDetail(sharedCode, true, scores);
+            }
+        }
+
+        function navigateTo(viewName) {
+            ['home', 'quiz', 'encyclopedia', 'result'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (v === viewName) {
+                    el.classList.remove('hidden');
+                    el.classList.remove('fade-in');
+                    void el.offsetWidth;
+                    el.classList.add('fade-in');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 5. 16タイプ全キャラクター図鑑の生成
+        // =========================================================================
+        function renderEncyclopedia() {
+            const container = document.getElementById('encyclopedia-container');
+            const familyOrder = ['NT', 'NF', 'SJ', 'SP'];
+
+            container.innerHTML = familyOrder.map(fKey => {
+                const fam = FAMILIES[fKey];
+                const cardsHTML = fam.types.map(tCode => {
+                    const t = TYPES_DATA[tCode];
+                    return `
+                        <button onclick="openTypeDetail('${tCode}', false)" class="bg-white rounded-3xl p-5 border ${fam.borderClass} shadow-xs hover:shadow-md hover:-translate-y-1 transition text-center flex flex-col items-center group cursor-pointer">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 mb-2 group-hover:scale-105 transition">
+                                ${getCharacterSVG(tCode)}
+                            </div>
+                            <span class="font-en font-extrabold text-sm ${fam.badgeText} tracking-wider">${t.code}</span>
+                            <h4 class="font-maru font-bold text-base sm:text-lg text-slate-900 mt-0.5">${t.name}</h4>
+                            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${t.catchphrase}</p>
+                            <span class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold ${fam.textDark} ${fam.bgLight} px-3 py-1 rounded-full">
+                                脳の使い方を見る →
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 pb-2" style="border-color: ${fam.colorHex}40">
+                            <div>
+                                <h3 class="font-maru text-xl sm:text-2xl font-black" style="color: ${fam.colorHex}">${fam.name}</h3>
+                                <p class="text-xs sm:text-sm text-slate-500">${fam.subtitle}</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                            ${cardsHTML}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 6. 16問診断フロー制御
+        // =========================================================================
+        function startQuiz() {
+            currentQIndex = 0;
+            userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+            renderQuizQuestion();
+            navigateTo('quiz');
+        }
+
+        function renderQuizQuestion() {
+            const q = QUIZ_QUESTIONS[currentQIndex];
+            const axisTitles = [
+                'ステップ 1/4：エネルギーの充電回路',
+                'ステップ 2/4：情報の捉え方・処理ルート',
+                'ステップ 3/4：対話と判断の基準',
+                'ステップ 4/4：行動と環境の適応スタイル'
+            ];
+
+            document.getElementById('quiz-axis-label').textContent = axisTitles[q.axis];
+            document.getElementById('quiz-progress-num').textContent = `${currentQIndex + 1} / ${QUIZ_QUESTIONS.length} 問目`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+
+            document.getElementById('quiz-scene-tag').textContent = `シーン：${q.scene}`;
+            document.getElementById('quiz-question-text').textContent = q.text;
+
+            document.getElementById('quiz-prev-btn').disabled = currentQIndex === 0;
+
+            // 選択済みボタンのスタイル反映
+            const selectedVal = userAnswers[currentQIndex];
+            const btns = document.querySelectorAll('#quiz-circles button');
+            btns.forEach(btn => {
+                const v = parseInt(btn.getAttribute('data-val'), 10);
+                btn.classList.remove('bg-emerald-500', 'bg-emerald-400', 'bg-slate-400', 'bg-purple-400', 'bg-purple-500', 'scale-110');
+                const innerDot = btn.querySelector('span');
+                if (innerDot) innerDot.classList.remove('opacity-100', 'bg-white');
+
+                if (selectedVal === v) {
+                    btn.classList.add('scale-110');
+                    if (v === 1) btn.classList.add('bg-emerald-500');
+                    if (v === 2) btn.classList.add('bg-emerald-400');
+                    if (v === 3) btn.classList.add('bg-slate-400');
+                    if (v === 4) btn.classList.add('bg-purple-400');
+                    if (v === 5) btn.classList.add('bg-purple-500');
+                    if (innerDot) innerDot.classList.add('opacity-100', 'bg-white');
+                }
+            });
+        }
+
+        function answerQuestion(val) {
+            userAnswers[currentQIndex] = val;
+            renderQuizQuestion();
+
+            setTimeout(() => {
+                if (currentQIndex < QUIZ_QUESTIONS.length - 1) {
+                    currentQIndex++;
+                    renderQuizQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }, 220);
+        }
+
+        function prevQuizQuestion() {
+            if (currentQIndex > 0) {
+                currentQIndex--;
+                renderQuizQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            // 各軸の右極 (R: E, N, F, P) スコアを集計
+            // 各軸4問。1問あたり -2 〜 +2 点（合計 -8 〜 +8 点）
+            const rightScores = [0, 0, 0, 0];
+            QUIZ_QUESTIONS.forEach((q, idx) => {
+                const ans = userAnswers[idx] || 3;
+                // ans=1 -> +2, ans=2 -> +1, ans=3 -> 0, ans=4 -> -1, ans=5 -> -2
+                const agreeStrength = 3 - ans;
+                if (q.pole === 'R') {
+                    rightScores[q.axis] += agreeStrength;
+                } else {
+                    rightScores[q.axis] -= agreeStrength;
+                }
+            });
+
+            // -8〜+8 を 15%〜85% の右極パーセンテージに変換
+            const rightPcts = rightScores.map(s => {
+                const norm = (s + 8) / 16; // 0 〜 1
+                return Math.round(15 + norm * 70);
+            });
+
+            const letter1 = rightPcts[0] >= 50 ? 'E' : 'I';
+            const letter2 = rightPcts[1] >= 50 ? 'N' : 'S';
+            const letter3 = rightPcts[2] >= 50 ? 'F' : 'T';
+            const letter4 = rightPcts[3] >= 50 ? 'P' : 'J';
+
+            const code = `${letter1}${letter2}${letter3}${letter4}`;
+            openTypeDetail(code, true, rightPcts);
+        }
+
+        // =========================================================================
+        // 7. 診断結果＆タイプ詳細ページ描画
+        // =========================================================================
+        function openTypeDetail(code, isFromQuiz = false, customRightPcts = null) {
+            const t = TYPES_DATA[code];
+            const fam = FAMILIES[t.family];
+
+            // 図鑑から直接開いた場合のデフォルトバランス（そのタイプの典型値72%/28%）
+            const rightPcts = customRightPcts || [
+                code[0] === 'E' ? 72 : 28,
+                code[1] === 'N' ? 72 : 28,
+                code[2] === 'F' ? 72 : 28,
+                code[3] === 'P' ? 72 : 28
+            ];
+            const leftPcts = rightPcts.map(r => 100 - r);
+
+            // ヒーローカードのカラー適用
+            const heroCard = document.getElementById('result-hero-card');
+            heroCard.className = `rounded-[2rem] p-6 sm:p-10 shadow-sm border relative overflow-hidden transition-colors ${fam.bgLight} ${fam.borderClass}`;
+
+            document.getElementById('result-avatar').innerHTML = getCharacterSVG(code);
+            
+            const famBadge = document.getElementById('result-family-badge');
+            famBadge.textContent = fam.name;
+            famBadge.className = `px-3 py-1 rounded-full text-xs font-bold bg-white/95 shadow-xs ${fam.textDark}`;
+
+            document.getElementById('result-origin-badge').textContent = isFromQuiz ? '✨ あなたの診断結果' : '📖 16タイプ図鑑プレビュー';
+            
+            const codeEl = document.getElementById('result-code');
+            codeEl.textContent = t.code;
+            codeEl.style.color = fam.colorHex;
+
+            document.getElementById('result-name').textContent = t.name;
+            document.getElementById('result-catchphrase').textContent = t.catchphrase;
+            document.getElementById('result-catchphrase').style.color = fam.colorHex;
+
+            // スペクトラムサブタイトル
+            document.getElementById('spectrum-subtitle').textContent = isFromQuiz
+                ? 'あなたの回答から算出した、4つの神経・認知バランスのグラデーションです'
+                : 'このタイプの典型的な脳内バランス指標です（診断を受けるとあなた自身の数値が表示されます）';
+
+            // 4軸スペクトラムバー描画
+            const axesInfo = [
+                { left: '内向・静寂充電 (I)', right: '外向・刺激充電 (E)', lPct: leftPcts[0], rPct: rightPcts[0], color: '#33A474' },
+                { left: '感覚・具体リアリティ (S)', right: '直観・全体ネットワーク (N)', lPct: leftPcts[1], rPct: rightPcts[1], color: '#88619A' },
+                { left: '思考・論理システム (T)', right: '感情・ミラー共鳴 (F)', lPct: leftPcts[2], rPct: rightPcts[2], color: '#4298B4' },
+                { left: '判断・見通し設計 (J)', right: '知覚・柔軟適応 (P)', lPct: leftPcts[3], rPct: rightPcts[3], color: '#E4AE3A' }
+            ];
+
+            document.getElementById('result-spectrum-bars').innerHTML = axesInfo.map(ax => {
+                const isLeftDom = ax.lPct >= ax.rPct;
+                return `
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center text-xs sm:text-sm font-bold">
+                            <span class="${isLeftDom ? 'text-slate-900' : 'text-slate-400'}">${ax.left} <span class="font-en">${ax.lPct}%</span></span>
+                            <span class="${!isLeftDom ? 'text-slate-900' : 'text-slate-400'}"><span class="font-en">${ax.rPct}%</span> ${ax.right}</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-100 rounded-full relative flex items-center">
+                            <div class="h-full rounded-full transition-all duration-700" style="width: ${ax.lPct}%; background-color: ${ax.color}; opacity: ${isLeftDom ? '0.9' : '0.35'};"></div>
+                            <!-- 現在地マーカー -->
+                            <div class="w-5 h-5 rounded-full bg-white border-[3.5px] shadow-md absolute -translate-x-1/2 transition-all duration-700" style="left: ${ax.lPct}%; border-color: ${ax.color};"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 解説・充電・ストレス・すれ違い・フレーズ
+            document.getElementById('result-brain-desc').textContent = t.brainDesc;
+            document.getElementById('result-recharge').textContent = t.recharge;
+            document.getElementById('result-stress').textContent = t.stress;
+            document.getElementById('result-clash').textContent = t.clash;
+
+            document.getElementById('result-phrases').innerHTML = t.phrases.map(p => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">
+                        相手：${p.target}
+                    </span>
+                    <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+                        ${p.text}
+                    </p>
+                </div>
+            `).join('');
+
+            // 相性・補完パートナーカード
+            document.getElementById('result-partners').innerHTML = t.partners.map(pCode => {
+                const pt = TYPES_DATA[pCode];
+                const pf = FAMILIES[pt.family];
+                return `
+                    <button onclick="openTypeDetail('${pCode}', false)" class="flex items-center gap-3.5 p-3.5 rounded-2xl border ${pf.borderClass} ${pf.bgLight}/50 hover:bg-white transition text-left group cursor-pointer">
+                        <div class="w-16 h-16 shrink-0 group-hover:scale-105 transition">
+                            ${getCharacterSVG(pCode)}
+                        </div>
+                        <div>
+                            <span class="font-en text-xs font-extrabold ${pf.badgeText}">${pt.code}</span>
+                            <div class="font-maru font-bold text-sm sm:text-base text-slate-900">${pt.name}</div>
+                            <p class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">${pt.catchphrase}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            // シェアテキスト生成
+            currentResultShareText = `【脳の使い方・16タイプ コミュニケーション診断】
+私の脳内OSは『${t.code}：${t.name}』でした！
+${t.catchphrase}
+
+🧠 私の脳内バランス
+・充電回路：内向(I) ${leftPcts[0]}% / 外向(E) ${rightPcts[0]}%
+・情報処理：感覚(S) ${leftPcts[1]}% / 直観(N) ${rightPcts[1]}%
+・対話の軸：思考(T) ${leftPcts[2]}% / 感情(F) ${rightPcts[2]}%
+・行動傾向：判断(J) ${leftPcts[3]}% / 知覚(P) ${rightPcts[3]}%
+
+すれ違いの正体は悪意ではなく「脳のOSの違い」。
+#脳の使い方16タイプ #コミュニケーション診断 #心理学 #脳科学`;
+
+            navigateTo('result');
+        }
+
+        // =========================================================================
+        // 8. 結果のコピー・URL共有・印刷
+        function buildResultUrl() {
+            const code = document.getElementById('result-code').textContent.trim();
+            const pcts = [...document.querySelectorAll('#result-spectrum-bars .font-en')]
+                .map(el => parseInt(el.textContent, 10))
+                .filter(n => Number.isFinite(n));
+            const right = pcts.length >= 8 ? [pcts[1], pcts[3], pcts[5], pcts[7]] : null;
+            const url = new URL(window.location.href);
+            url.search = '';
+            url.searchParams.set('result', code);
+            if (right) url.searchParams.set('scores', right.join(','));
+            url.hash = 'result';
+            return url.toString();
+        }
+
+        async function copyText(text) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const area = document.createElement('textarea');
+                    area.value = text;
+                    area.style.position = 'fixed';
+                    area.style.opacity = '0';
+                    document.body.appendChild(area);
+                    area.select();
+                    const ok = document.execCommand('copy');
+                    area.remove();
+                    if (!ok) throw new Error('copy failed');
+                }
+                triggerToast('コピーしました！');
+            } catch (e) {
+                window.prompt('コピーできない場合は、こちらをコピーしてください', text);
+            }
+        }
+
+        function copyShareResult() { copyText(currentResultShareText); }
+
+        async function shareResultLink() {
+            const url = buildResultUrl();
+            const code = document.getElementById('result-code').textContent.trim();
+            const name = document.getElementById('result-name').textContent.trim();
+            const data = {
+                title: '脳の使い方・16タイプ診断',
+                text: `私の診断結果は ${code}「${name}」でした！あなたも診断してみてね。`,
+                url
+            };
+            try {
+                if (navigator.share) {
+                    await navigator.share(data);
+                    triggerToast('共有画面を開きました！');
+                } else {
+                    await copyText(url);
+                }
+            } catch (e) {
+                if (e && e.name !== 'AbortError') await copyText(url);
+            }
+        }
+
+        function printResult() { window.print(); }
+
+        function triggerToast(message = 'コピーしました！') {
+            const toast = document.getElementById('toast');
+            const label = toast.querySelector('span');
+            if (label) label.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2600);
+        }
+
+        // 初期化実行
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
